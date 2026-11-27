@@ -1,95 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>♻️ Polystyrène Cergy-Herblay</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Polystyrène · Cergy &amp; Herblay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, Roboto, Arial, sans-serif; background: #f2f5f9; color: #1d2733; }
-  .wrap { max-width: 440px; margin: 0 auto; padding: 20px 16px 32px; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: #5b6878; font-size: 14px; margin-bottom: 18px; }
-  .card { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 14px; }
-  .msg { font-size: 18px; font-weight: 600; text-align: center; padding: 14px; border-radius: 12px; margin-bottom: 14px; display: none; }
-  .msg.ok { display: block; background: #e3f5e8; color: #17692e; }
-  .msg.ko { display: block; background: #fde8e8; color: #a32020; }
-  .msg.wait { display: block; background: #e8eef9; color: #1a3d7c; }
-  .msg.truck { display: block; background: #fff3cd; color: #7a5600; }
-  .big { font-size: 44px; font-weight: 800; text-align: center; color: #1a3d7c; }
-  .big small { font-size: 20px; color: #8391a3; font-weight: 600; }
-  .bar { height: 14px; background: #e4e9f0; border-radius: 7px; overflow: hidden; margin: 10px 0 14px; }
-  .bar div { height: 100%; background: linear-gradient(90deg, #2e7d32, #66bb6a); width: 0; transition: width .5s; }
-  .bar div.warn { background: linear-gradient(90deg, #ef6c00, #ffa726); }
-  .row { display: flex; justify-content: space-between; font-size: 16px; padding: 6px 2px; border-top: 1px solid #eef1f5; }
-  .row b { font-size: 18px; }
-  .mag { font-weight: 700; margin: 4px 0 8px; }
-  .btns { display: flex; gap: 8px; margin-bottom: 14px; }
-  button { flex: 1; border: 0; border-radius: 12px; padding: 14px 6px; font-size: 16px; font-weight: 700; cursor: pointer; }
-  .add { background: #1a3d7c; color: #fff; }
-  .add2 { background: #3b62a8; color: #fff; }
-  .undo { background: #e4e9f0; color: #1d2733; flex: .8; }
-  button:disabled { opacity: .5; }
-  .saisie { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
-  .saisie input { width: 96px; font-size: 26px; font-weight: 800; text-align: center; border: 2px solid #c9d3e0; border-radius: 12px; padding: 8px; color: #1a3d7c; }
-  .saisie input:focus { outline: none; border-color: #1a3d7c; }
-  .step { flex: 0 0 52px; background: #e4e9f0; color: #1d2733; font-size: 24px; }
-  .hint { color: #5b6878; font-size: 13px; margin-top: 2px; }
-  .card.focus { box-shadow: 0 0 0 3px #1a3d7c33; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #EEF1F4; color: #13212E; }
+  .app { max-width: 480px; min-height: 100%; margin: 0 auto; background: #FFFFFF; display: flex; flex-direction: column; padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .top h1 { margin: 0; font-size: 20px; font-weight: 800; }
+  .top span { font-size: 14px; color: #4A5563; }
+  .total { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 12px; }
+  .total b { font-size: 64px; font-weight: 800; line-height: 1; }
+  .total span { font-size: 22px; font-weight: 600; color: #6B7684; }
+  .bar { height: 10px; border-radius: 5px; background: #E4E9EE; overflow: hidden; margin-bottom: 16px; }
+  .bar div { height: 100%; width: 0; background: #1F7A4D; transition: width .4s; }
+  .msg { min-height: 48px; border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; visibility: hidden; }
+  .msg.ok { visibility: visible; background: #E3F2EA; color: #155C39; }
+  .msg.ko { visibility: visible; background: #FDE8E8; color: #A32020; }
+  .msg.wait { visibility: visible; background: #EEF1F4; color: #4A5563; }
+  .msg.truck { visibility: visible; background: #FFF3CD; color: #7A5600; }
+  .tiles { flex-grow: 1; display: flex; flex-direction: column; gap: 14px; min-height: 340px; }
+  .tile { flex: 1; border: 0; border-radius: 24px; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: inherit; cursor: pointer; transition: transform .08s, opacity .2s; }
+  .tile:active { transform: scale(.98); }
+  .tile:disabled { opacity: .55; }
+  .tile small { font-size: 15px; font-weight: 600; opacity: .85; }
+  .tile strong { font-size: 44px; font-weight: 800; }
+  .cergy { background: #1F7A4D; }
+  .herblay { background: #13212E; }
+  .links { display: flex; justify-content: space-between; padding-top: 18px; }
+  .links button { border: 0; background: none; padding: 10px 0; font-family: inherit; font-size: 15px; font-weight: 600; color: #1F7A4D; cursor: pointer; }
+  .links button.gris { color: #4A5563; }
+  .links button:disabled { opacity: .4; }
+  .saisie { display: none; margin-top: 16px; border-radius: 20px; background: #F4F6F8; padding: 16px; flex-direction: column; gap: 12px; }
+  .saisie.ouverte { display: flex; }
+  .saisie label { font-size: 14px; font-weight: 600; color: #4A5563; }
+  .choix { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: #E4E9EE; }
+  .choix button { flex: 1; height: 48px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 16px; font-weight: 700; color: #4A5563; cursor: pointer; }
+  .choix button.actif { background: #FFFFFF; color: #13212E; }
+  .nombre { display: flex; gap: 8px; }
+  .nombre button { width: 56px; height: 56px; border: 0; border-radius: 14px; background: #E4E9EE; font-family: inherit; font-size: 24px; font-weight: 700; cursor: pointer; }
+  .nombre input { flex: 1; height: 56px; border: 2px solid #D5DBE2; border-radius: 14px; text-align: center; font-family: inherit; font-size: 26px; font-weight: 800; color: #13212E; }
+  .actions { display: flex; gap: 8px; }
+  .actions button { flex: 1; height: 56px; border: 0; border-radius: 14px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .ajout { background: #1F7A4D; color: #FFFFFF; }
+  .retrait { background: #E4E9EE; color: #13212E; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>♻️ Polystyrène</h1>
-  <div class="sub">Electro Dépôt Cergy &amp; Herblay — ramasse à <span id="seuil"></span> sacs</div>
+<main class="app">
+  <div class="top"><h1>Polystyrène</h1><span>Ramasse à <span id="seuil">20</span></span></div>
+  <div class="total"><b id="total">–</b><span>/ <span id="seuil2">20</span> sacs</span></div>
+  <div class="bar"><div id="jauge"></div></div>
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
 
-  <div id="msg" class="msg"></div>
-
-  <div class="card">
-    <div class="big"><span id="total">0</span><small> / <span id="seuil2"></span></small></div>
-    <div class="bar"><div id="jauge"></div></div>
-    <div id="detail"></div>
+  <div class="tiles">
+    <button class="tile cergy" onclick="ajouter('Cergy', 1)"><small>Cergy · <span id="nCergy">–</span> sacs</small><strong>+1 sac</strong></button>
+    <button class="tile herblay" onclick="ajouter('Herblay', 1)"><small>Herblay · <span id="nHerblay">–</span> sacs</small><strong>+1 sac</strong></button>
   </div>
 
-  <div class="card" id="boutons"></div>
-
-  <div class="card" id="carteSaisie">
-    <div class="mag">🔢 Saisir un nombre de sacs</div>
-    <div class="saisie">
-      <button class="step" onclick="pas(-1)">−</button>
-      <input id="nb" type="number" inputmode="numeric" min="1" max="50" value="1">
-      <button class="step" onclick="pas(1)">+</button>
+  <section id="saisie" class="saisie" aria-label="Saisir un nombre de sacs">
+    <label>Magasin</label>
+    <div class="choix">
+      <button id="cCergy" class="actif" onclick="choisir('Cergy')">Cergy</button>
+      <button id="cHerblay" onclick="choisir('Herblay')">Herblay</button>
     </div>
-    <div class="btns" id="btnsSaisie"></div>
-    <div class="btns" id="btnsRetrait"></div>
-    <div class="hint">Erreur de saisie ? « Retirer » enlève ce nombre de sacs.</div>
+    <label for="nb">Nombre de sacs</label>
+    <div class="nombre">
+      <button onclick="pas(-1)" aria-label="Moins">−</button>
+      <input id="nb" type="number" inputmode="numeric" min="1" max="50" value="2">
+      <button onclick="pas(1)" aria-label="Plus">+</button>
+    </div>
+    <div class="actions">
+      <button class="ajout" onclick="ajouter(choix, valeur())">Ajouter</button>
+      <button class="retrait" onclick="ajouter(choix, -valeur())">Retirer</button>
+    </div>
+  </section>
+
+  <div class="links">
+    <button id="bSaisie" onclick="basculerSaisie()">Autre nombre</button>
+    <button id="bAnnuler" class="gris" onclick="annuler()" disabled>Annuler mon dernier ajout</button>
   </div>
-</div>
+</main>
 
 <script>
   const API = 'https://script.google.com/macros/s/AKfycbziKZbrZIM0bbMOYTJL8O9Q61LrNq0iZnx7I7-70UJOu2Oq5ZT-K7Y2d7FyjiO9F-ozhg/exec';
-  const P = new URLSearchParams(location.search);
   const MAGASINS = ['Cergy', 'Herblay'];
-  const MAGASIN = MAGASINS.indexOf(P.get('m')) >= 0 ? P.get('m') : '';
-  const N = [1, 2, 5, -1].indexOf(Number(P.get('n'))) >= 0 ? Number(P.get('n')) : 0;
+  const P = new URLSearchParams(location.search);
+  let busy = false, choix = 'Cergy', dernier = null;
 
   function appel(params) {
     return fetch(API + '?' + new URLSearchParams(params), { credentials: 'omit' })
       .then(r => r.json())
       .then(d => { if (d.erreur) throw new Error(d.erreur); return d; });
   }
-  let busy = false;
 
   function afficher(e) {
+    document.getElementById('total').textContent = e.total;
     document.getElementById('seuil').textContent = e.seuil;
     document.getElementById('seuil2').textContent = e.seuil;
-    document.getElementById('total').textContent = e.total;
-    const j = document.getElementById('jauge');
-    j.style.width = Math.min(100, e.total / e.seuil * 100) + '%';
-    j.className = e.total >= e.seuil * 0.75 ? 'warn' : '';
-    document.getElementById('detail').innerHTML = e.detail
-      .map(d => '<div class="row"><span>' + d.magasin + '</span><b>' + d.sacs + '</b></div>').join('');
+    document.getElementById('jauge').style.width = Math.min(100, e.total / e.seuil * 100) + '%';
+    e.detail.forEach(d => { const el = document.getElementById('n' + d.magasin); if (el) el.textContent = d.sacs; });
   }
 
   function message(texte, classe) {
@@ -97,64 +113,55 @@
     m.textContent = texte; m.className = 'msg ' + classe;
   }
 
-  function ajouter(magasin, n) {
-    if (busy) return;
-    busy = true;
-    document.querySelectorAll('button').forEach(b => b.disabled = true);
+  function bloquer(oui) { document.querySelectorAll('button').forEach(b => { if (b.id !== 'bAnnuler') b.disabled = oui; }); }
+
+  function ajouter(magasin, n, estAnnulation) {
+    if (busy || !n) return;
+    busy = true; bloquer(true);
     message('Enregistrement…', 'wait');
     appel({ api: 'ajouter', m: magasin, n: n })
       .then(r => {
-        busy = false;
-        document.querySelectorAll('button').forEach(b => b.disabled = false);
         afficher(r);
         try { sessionStorage.setItem('fait_' + magasin + '_' + n, Date.now()); } catch (e) {}
-        if (r.ramasse) message('🚚 ' + r.totalAvant + ' sacs : ramasse demandée à La Tête dans les Nuages ! Compteur remis à 0.', 'truck');
-        else message((n > 0 ? '✅ Compté : ' + magasin + ' +' + n : '↩️ Corrigé : ' + magasin + ' ' + n) +
-          ' — total ' + r.total + '/' + r.seuil, 'ok');
+        dernier = estAnnulation ? null : { magasin, n };
+        document.getElementById('bAnnuler').disabled = !dernier;
+        if (r.ramasse) message('Ramasse demandée ! ' + r.totalAvant + ' sacs. Le compteur repart à 0.', 'truck');
+        else if (estAnnulation) message('Annulé : ' + magasin + ' ' + (n > 0 ? '+' : '') + n + ' · total ' + r.total + '/' + r.seuil, 'ok');
+        else message((n > 0 ? '✓ ' + magasin + ' +' + n : '✓ ' + magasin + ' ' + n) + ' · total ' + r.total + '/' + r.seuil, 'ok');
       })
-      .catch(err => {
-        busy = false;
-        document.querySelectorAll('button').forEach(b => b.disabled = false);
-        message('❌ ' + (err.message || 'Connexion impossible, réessaie'), 'ko');
-      });
+      .catch(err => message(err.message || 'Connexion impossible, réessaie', 'ko'))
+      .finally(() => { busy = false; bloquer(false); });
   }
 
-  // Boutons
-  document.getElementById('boutons').innerHTML = MAGASINS.map(m =>
-    '<div class="mag">' + m + '</div><div class="btns">' +
-    '<button class="add" onclick="ajouter(\'' + m + '\',1)">+1</button>' +
-    '<button class="add2" onclick="ajouter(\'' + m + '\',2)">+2</button>' +
-    '<button class="undo" onclick="ajouter(\'' + m + '\',-1)">↩️ −1</button></div>'
-  ).join('');
+  function annuler() { if (dernier) ajouter(dernier.magasin, -dernier.n, true); }
 
-  // Saisie libre
-  const SAISIE = P.get('saisie') === '1';
-  function valeur() { return Math.max(1, Math.min(50, parseInt(document.getElementById('nb').value, 10) || 0)); }
+  function choisir(m) {
+    choix = m;
+    MAGASINS.forEach(x => document.getElementById('c' + x).classList.toggle('actif', x === m));
+  }
+  function valeur() { return Math.max(1, Math.min(50, parseInt(document.getElementById('nb').value, 10) || 1)); }
   function pas(d) { document.getElementById('nb').value = Math.max(1, Math.min(50, valeur() + d)); }
-  document.getElementById('btnsSaisie').innerHTML =
-    MAGASINS.map(m => '<button class="add" onclick="ajouter(\'' + m + '\', valeur())">➕ ' + m + '</button>').join('');
-  document.getElementById('btnsRetrait').innerHTML =
-    MAGASINS.map(m => '<button class="undo" onclick="ajouter(\'' + m + '\', -valeur())">↩️ Retirer ' + m + '</button>').join('');
-  if (SAISIE) {
-    const c = document.getElementById('carteSaisie');
-    c.classList.add('focus');
-    c.parentNode.insertBefore(c, document.getElementById('boutons'));
-    const nb = document.getElementById('nb'); nb.focus(); nb.select();
+  function basculerSaisie(forcer) {
+    const s = document.getElementById('saisie');
+    const ouvrir = forcer || !s.classList.contains('ouverte');
+    s.classList.toggle('ouverte', ouvrir);
+    document.getElementById('bSaisie').textContent = ouvrir ? 'Fermer' : 'Autre nombre';
+    if (ouvrir) { s.scrollIntoView({ behavior: 'smooth', block: 'end' }); }
   }
 
-  afficher({ total: 0, seuil: 20, detail: MAGASINS.map(m => ({ magasin: m, sacs: 0 })) });
+  // Ouverture depuis la carte Google Chat
+  const M = MAGASINS.indexOf(P.get('m')) >= 0 ? P.get('m') : '';
+  const N = [1, 2, 5, -1].indexOf(Number(P.get('n'))) >= 0 ? Number(P.get('n')) : 0;
+  if (M) choisir(M);
+  if (P.get('saisie') === '1') basculerSaisie(true);
 
-  // Ouvert depuis un bouton du Chat : on compte tout de suite
-  // (protection contre le double comptage si la page est rechargée)
   let recent = 0;
-  if (MAGASIN && N) {
-    try { recent = Number(sessionStorage.getItem('fait_' + MAGASIN + '_' + N) || 0); } catch (e) {}
-  }
-  if (MAGASIN && N && Date.now() - recent >= 5 * 60 * 1000) {
-    ajouter(MAGASIN, N);
+  if (M && N) { try { recent = Number(sessionStorage.getItem('fait_' + M + '_' + N) || 0); } catch (e) {} }
+  if (M && N && Date.now() - recent >= 5 * 60 * 1000) {
+    ajouter(M, N);
   } else {
-    if (MAGASIN && N) message('Déjà compté. Pour en ajouter encore, utilise les boutons ci-dessous.', 'wait');
-    appel({ api: 'etat' }).then(afficher).catch(() => message('❌ Connexion impossible, réessaie', 'ko'));
+    if (M && N) message('Déjà compté. Utilise les boutons pour en ajouter.', 'wait');
+    appel({ api: 'etat' }).then(afficher).catch(() => message('Connexion impossible, réessaie', 'ko'));
   }
 </script>
 </body>
