@@ -29,8 +29,10 @@
   .tile { flex: 1; border: 0; border-radius: 24px; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: inherit; cursor: pointer; transition: transform .08s, opacity .2s; }
   .tile:active { transform: scale(.98); }
   .tile:disabled { opacity: .55; }
+  .tile .nom { display: flex; align-items: center; gap: 10px; font-size: 40px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+  .tile .nom svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .tile .plus { font-size: 22px; font-weight: 700; padding: 8px 22px; border-radius: 999px; background: rgba(255,255,255,.2); }
   .tile small { font-size: 15px; font-weight: 600; opacity: .85; }
-  .tile strong { font-size: 44px; font-weight: 800; }
   .cergy { background: #1F7A4D; }
   .herblay { background: #13212E; }
   .links { display: flex; justify-content: space-between; padding-top: 18px; }
@@ -60,8 +62,8 @@
   <div id="msg" class="msg" role="status" aria-live="polite"></div>
 
   <div class="tiles">
-    <button class="tile cergy" onclick="ajouter('Cergy', 1)"><small>Cergy · <span id="nCergy">–</span> sacs</small><strong>+1 sac</strong></button>
-    <button class="tile herblay" onclick="ajouter('Herblay', 1)"><small>Herblay · <span id="nHerblay">–</span> sacs</small><strong>+1 sac</strong></button>
+    <button class="tile cergy" onclick="ajouter('Cergy', 1)" aria-label="Ajouter 1 sac pour Cergy"><span class="nom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cergy</span><span class="plus">+1 sac</span><small><span id="nCergy">–</span> sacs ce cycle</small></button>
+    <button class="tile herblay" onclick="ajouter('Herblay', 1)" aria-label="Ajouter 1 sac pour Herblay"><span class="nom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Herblay</span><span class="plus">+1 sac</span><small><span id="nHerblay">–</span> sacs ce cycle</small></button>
   </div>
 
   <section id="saisie" class="saisie" aria-label="Saisir un nombre de sacs">
